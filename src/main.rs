@@ -5,7 +5,9 @@
 //! abbreviations), at most one FILE operand (`-` or none = stdin),
 //! and GNU-identical diagnostics.
 
-use sigmaos_tsort::{os_error_text_pub, tsort_stream, TsortError};
+use sigmaos_tsort::{
+    os_error_text_pub, quote_locale, quotef as quotef_bytes, tsort_stream, TsortError,
+};
 use std::env;
 use std::ffi::OsString;
 use std::fs::File;
@@ -50,36 +52,19 @@ fn try_help() -> ! {
     std::process::exit(1);
 }
 
-/// quotef(): shell-escape style — raw when simple, '…' otherwise.
-fn quotef(name: &[u8]) -> String {
-    let simple = name
-        .iter()
-        .all(|&b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.' | b'/' | b'+'));
-    if simple && !name.is_empty() {
-        String::from_utf8_lossy(name).into_owned()
-    } else {
-        let inner: String = name
-            .iter()
-            .flat_map(|&b| {
-                if b == b'\'' {
-                    "'\\''".chars().collect::<Vec<_>>()
-                } else {
-                    vec![b as char]
-                }
-            })
-            .collect();
-        format!("'{}'", inner)
-    }
-}
-
-/// quote(): locale quoting style → ‘…’ (operand diagnostics).
-fn lquote(name: &[u8]) -> String {
-    format!("‘{}’", String::from_utf8_lossy(name))
-}
-
 fn getopt_error(msg: String) -> ! {
     eprintln!("{}: {}", prog(), msg);
     try_help();
+}
+
+/// quotef()/quote() rendered as UTF-8 (quotearg output is always
+/// valid UTF-8: unsafe bytes become $'\ooo' escapes).
+fn quotef(name: &[u8]) -> String {
+    String::from_utf8_lossy(&quotef_bytes(name)).into_owned()
+}
+
+fn lquote(name: &[u8]) -> String {
+    String::from_utf8_lossy(&quote_locale(name)).into_owned()
 }
 
 fn main() -> ExitCode {
