@@ -23,3 +23,7 @@ cargo fmt --check
 ## Component notes
 
 - tsort(1)-compatible topological sorter
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-tsort-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
