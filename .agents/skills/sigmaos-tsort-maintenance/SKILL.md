@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tsort-maintenance
-description: Maintain SigmaOS-tsort (system): tsort(1)-compatible topological sorter
+description: "Maintain SigmaOS-tsort (system): tsort(1)-compatible topological sorter"
 ---
 
 # SigmaOS-tsort Maintenance & Parity Skill
