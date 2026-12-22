@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  tsort
+- Provides:  `tsort`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
