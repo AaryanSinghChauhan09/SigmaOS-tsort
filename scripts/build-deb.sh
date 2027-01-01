@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: tsort(1)-compatible topological sorter
- tsort(1)-compatible topological sorter
+ SigmaOS component: tsort(1)-compatible topological sorter
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
