@@ -1,6 +1,7 @@
 ## SigmaOS-tsort
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-tsort — Development Plan
 - [tsort_Wiki](tsort_Wiki.md) — SigmaOS-tsort Component Wiki
 
 ## Fleet
